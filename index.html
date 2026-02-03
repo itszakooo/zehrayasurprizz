@@ -1,0 +1,112 @@
+<!DOCTYPE html>
+<html lang="az">
+<head>
+<meta charset="UTF-8">
+<title>Zehraya sürpriz</title>
+<style>
+body{
+    margin:0;
+    height:100vh;
+    background: radial-gradient(circle, #ffb6c1, #ff69b4);
+    display:flex;
+    align-items:center;
+    justify-content:center;
+    font-family: Arial, sans-serif;
+    overflow:hidden;
+}
+a {
+    text-decoration: none;
+}
+.container{
+    text-align:center;
+    color:rgba(0, 0, 0, 0.853);
+    z-index:2;
+}
+
+h1{
+    font-size:60px;
+    margin:0;
+}
+
+p{
+    font-size:26px;
+    margin:15px 0;
+}
+
+button{
+    margin-top:25px;
+    padding:15px 40px;
+    font-size:22px;
+    border:none;
+    border-radius:30px;
+    background:purple;
+    color:white;
+    cursor:pointer;
+    transition:0.3s;
+    box-shadow: 0 0 100px rgb(241, 0, 241);
+
+}
+
+button:hover{
+    transform:scale(1.1);
+    background:#6a0dad;
+}
+
+/* Ürəklər */
+.heart{
+    position:absolute;
+    color:red;
+    font-size:24px;
+    animation: float 6s linear infinite;
+    opacity:0.8;
+}
+
+@keyframes float{
+    0%{transform:translateY(100vh) scale(1);}
+    100%{transform:translateY(-10vh) scale(1.5);}
+}
+</style>
+</head>
+
+<body>
+
+<div class="container">
+    <h1>🎉𝒵ə𝒽𝓇𝒶🎉</h1>
+    <p>Ad günün mübarək <a href="https://itszakooo.github.io/zehra3/">❤️</a></p>
+    <p>Neçə gözəl illərə çıxasan bacişkaa✨</p>
+    <button id="surpriseBtn">🎁Bura bas🎁</button>
+</div>
+
+<audio id="music">
+    <source src="mahni.mp3" type="audio/mpeg">
+</audio>
+
+<script>
+document.getElementById("surpriseBtn").onclick = function(){
+
+    // musiqi ilk klikdə başlasın, sonra təkrar-təkrar start etməsin
+    const music = document.getElementById("music");
+    if(music.paused){
+        music.play();.0
+    }
+
+    // hər klikdə neçə ürək çıxacaq
+    let count = 15; // 1 klik = 8 ürək (istəsən artır/azalt)
+
+    for(let i=0;i<count;i++){
+        let heart = document.createElement("div");
+        heart.className = "heart";
+        heart.innerHTML = "❤️";
+       heart.style.left = (50 + (Math.random()-0.5)*100) + "vw";
+        heart.style.animationDuration = (1 + Math.random()*4) + "s";
+        heart.style.fontSize = (16 + Math.random()*20) + "px";
+        document.body.appendChild(heart);
+
+        setTimeout(()=>{ heart.remove(); },8000);
+    }
+}
+</script>
+
+
+</body>
+</html>
